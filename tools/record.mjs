@@ -26,11 +26,11 @@ export const toPoster = (input, out, at = 0) =>
   ffmpeg('-ss', String(at), '-i', input, '-frames:v', '1', '-vf', FILL, '-q:v', '4', out)
 
 export async function record(url, base) {
-  const scene = sceneFor(url)
+  const scene = sceneFor(url), game = scene.game ?? false
   const dir = await mkdtemp(join(tmpdir(), 'links-'))
   const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--hide-scrollbars', '--mute-audio'] })
   try {
-    const page = await browser.newPage({ viewport: scene.frames ? GAME : SITE, deviceScaleFactor: scene.frames ? 1 : 4 / 3, colorScheme: 'dark', locale: 'ko-KR' })
+    const page = await browser.newPage({ viewport: game ? GAME : SITE, deviceScaleFactor: game ? 1 : 4 / 3, colorScheme: 'dark', locale: 'ko-KR' })
     await scene.before?.(page)
     await page.goto(scene.url?.(url) ?? url, { waitUntil: 'load', timeout: 25_000 }).catch((error) => { if (error.name !== 'TimeoutError') throw error })
     await page.waitForTimeout(1200)

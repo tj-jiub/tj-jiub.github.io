@@ -33,6 +33,7 @@ const tap = async (page, target, wait = 700) => { await target.click({ timeout: 
 
 // 참을 인 택배: 게임이 가진 검사용 손잡이(__g)로 한 프레임씩 넘기며 찍는다. 큰길 → 계단 앞 싸움.
 const delivery = {
+  game: true,
   url: (url) => `${url}?quick`,
   poster: 2,
   before: (page) => page.addInitScript(() => { localStorage.pd3 = JSON.stringify({ day: 2, own: { motor: 1 }, taste: 1 }) }),
@@ -74,7 +75,33 @@ const delivery = {
   },
 }
 
+// 맞짱타자: 무한 도전에 들어가 화면에 보이는 글자를 실제로 친다
+const KEYS = Object.fromEntries([...'ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔㅁㄴㅇㄹㅎㅗㅓㅏㅣㅋㅌㅊㅍㅠㅜㅡ'].map((c, i) => [c, `Key${'QWERTYUIOPASDFGHJKLZXCVBNM'[i]}`]))
+Object.assign(KEYS, { ㅃ: 'Shift+KeyQ', ㅉ: 'Shift+KeyW', ㄸ: 'Shift+KeyE', ㄲ: 'Shift+KeyR', ㅆ: 'Shift+KeyT', ㅒ: 'Shift+KeyO', ㅖ: 'Shift+KeyP', ' ': 'Space' })
+const typing = async (page, seconds, gap) => {
+  for (const end = Date.now() + seconds * 1000; Date.now() < end;) {
+    const now = await page.evaluate(() => ({ want: document.querySelector('#kb')?.dataset.want?.[0] ?? '', talk: !document.querySelector('#talk').hidden, teach: Boolean(document.querySelector('.teach')) }))
+    if (now.talk || now.teach) { await page.keyboard.press('Enter'); await page.waitForTimeout(80); continue }
+    const key = KEYS[now.want] ?? (/^[!-~]$/.test(now.want) ? now.want : null)
+    if (key) await page.keyboard.press(key)
+    await page.waitForTimeout(gap)
+  }
+}
+const typeFight = {
+  game: true,
+  before: (page) => page.addInitScript(() => { localStorage.setItem('matjjang-taja', JSON.stringify({ seen3: true, speed: 9 })) }),
+  async ready(page) {
+    const menu = (text) => page.locator('#btns button', { hasText: text }).first()
+    await menu('시작').click({ timeout: 40_000 })
+    await page.locator('#themes button', { hasText: '복싱' }).click()
+    await menu('무한 도전').click()
+    await typing(page, 5, 60)
+  },
+  play: (page) => typing(page, 12, 55),
+}
+
 const SCENES = {
+  'tj-jiub.github.io/matjjang-taja/': typeFight,
   'tj-jiub.github.io/patience-delivery/': delivery,
   'akkida-web.vercel.app': {
     async play(page) {
