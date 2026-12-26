@@ -15,9 +15,9 @@
     "title": "맞짱타자",
     "description": "명언을 정확히 치면 주먹이 나가는 한글 타자 대결 게임. 설치 없이 PC와 휴대폰에서.",
     "image": true,
-    "video": false,
+    "video": true,
     "cover": true,
-    "v": 1798290385916
+    "v": 1798290526722
   },
   {
     "id": "b7a6f554",
