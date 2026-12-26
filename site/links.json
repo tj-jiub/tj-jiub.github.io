@@ -10,6 +10,16 @@
     "v": 1798289948887
   },
   {
+    "id": "875d8c42",
+    "url": "https://tj-jiub.github.io/matjjang-taja/",
+    "title": "맞짱타자",
+    "description": "명언을 정확히 치면 주먹이 나가는 한글 타자 대결 게임. 설치 없이 PC와 휴대폰에서.",
+    "image": true,
+    "video": false,
+    "cover": true,
+    "v": 1798290385916
+  },
+  {
     "id": "b7a6f554",
     "url": "https://akkida-web.vercel.app/",
     "title": "악기다",
@@ -38,35 +48,5 @@
     "video": true,
     "cover": false,
     "v": 1798289908426
-  },
-  {
-    "id": "5926ed5b",
-    "url": "https://tj-jiub.github.io/roomify/",
-    "title": "roomify",
-    "description": "걷는 동안 벽과 모서리를 읽어 실시간 메쉬와 평면도를 그리는 구조 스캐너. 사진은 저장하지 않아요.",
-    "image": true,
-    "video": true,
-    "cover": false,
-    "v": 1798289916369
-  },
-  {
-    "id": "40bafff2",
-    "url": "https://hugo-spritz-recipes-site.vercel.app/",
-    "title": "Hugo Spritz Recipes",
-    "description": "Recipes, guides, and tips for making the perfect Hugo Spritz at home — classic, non-alcoholic, and fruity variations, plus buying guides for elderflower liqueur",
-    "image": true,
-    "video": true,
-    "cover": false,
-    "v": 1798289930892
-  },
-  {
-    "id": "eb89fbe6",
-    "url": "https://hojicha-latte-site.vercel.app/",
-    "title": "Hojicha Latte",
-    "description": "Recipes, guides, and comparisons for making the perfect hojicha latte at home — classic, iced, and brown sugar variations, plus buying guides and health facts.",
-    "image": true,
-    "video": true,
-    "cover": false,
-    "v": 1798289940873
   }
 ]
