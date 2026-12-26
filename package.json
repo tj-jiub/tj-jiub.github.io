@@ -1,0 +1,14 @@
+{
+  "name": "project-links",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/manager.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32",
+    "playwright-core": "^1.66.1"
+  }
+}

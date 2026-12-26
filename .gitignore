@@ -1,0 +1,7 @@
+node_modules/
+backup/
+.trash/
+*.part
+*.tmp
+*.new.*
+.wrangler/

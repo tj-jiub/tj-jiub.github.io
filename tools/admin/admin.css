@@ -1,0 +1,26 @@
+.admin, dialog { cursor: auto; }
+.cursor-on .admin button, .cursor-on dialog button { cursor: pointer; }
+.admin button, dialog button, .admin input, dialog input, dialog textarea { font: inherit; color: inherit; }
+.admin button, dialog button { min-height: 44px; padding: 0 16px; border: 1px solid #3a3a3a; border-radius: 10px; background: none; white-space: nowrap; }
+.admin button:hover:enabled, dialog button:hover { border-color: #888; }
+.admin button:disabled { opacity: .45; }
+.primary.primary { background: #fff; border-color: #fff; color: #000; font-weight: 700; }
+.admin input, dialog input:not([type=file]), dialog textarea { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #3a3a3a; border-radius: 10px; background: #1a1a1a; }
+::placeholder { color: #8d8d8d; }
+#add { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: clamp(36px, 4vw, 60px); }
+#add label { width: 100%; font-weight: 700; }
+#add input { flex: 1 1 280px; }
+.error { width: 100%; color: var(--accent); }
+.error:empty { display: none; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tools button { font-size: 15px; padding: 0 13px; }
+.shooting { position: absolute; z-index: 2; left: 14px; top: 14px; padding: 6px 12px; border-radius: 20px; background: rgb(0 0 0 / .78); font-style: normal; font-weight: 600; font-size: 15px; }
+dialog { margin: auto; width: min(460px, calc(100vw - 32px)); padding: 28px; border: 1px solid #333; border-radius: 18px; background: #131313; color: #fff; }
+dialog::backdrop { background: rgb(0 0 0 / .72); }
+dialog h2 { font-size: 24px; letter-spacing: -.02em; }
+dialog label { display: block; margin: 18px 0 8px; font-weight: 600; }
+dialog input[type=file] { width: 100%; margin-bottom: 10px; color: var(--dim); }
+dialog .error { margin-top: 12px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+#toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; translate: -50% 0; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 8px 6px 22px; border-radius: 14px; background: #fff; color: #000; max-width: calc(100vw - 32px); }
+#toast button { border: 0; font-weight: 700; }
