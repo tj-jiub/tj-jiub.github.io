@@ -20,6 +20,26 @@
     "v": 1798290526722
   },
   {
+    "id": "775ac972",
+    "url": "https://tj-jiub.github.io/ildan-geonneo/",
+    "title": "일단 건너",
+    "description": "봉을 잡고, 타이어를 넘고, 자주 빠지는 수상 장애물 달리기. 설치 없이 친구와 바로 달려요.",
+    "image": true,
+    "video": false,
+    "cover": true,
+    "v": 1798431123091
+  },
+  {
+    "id": "b68fc92c",
+    "url": "https://tj-jiub.github.io/mosquito/",
+    "title": "모기 시뮬레이터",
+    "description": "자는 남자를 물고 벽에 남은 기억을 들으며 살아 나가는 1인칭 모기 공포 게임",
+    "image": false,
+    "video": false,
+    "cover": false,
+    "v": 1798431123091
+  },
+  {
     "id": "b7a6f554",
     "url": "https://akkida-web.vercel.app/",
     "title": "악기다",
